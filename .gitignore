@@ -1,0 +1,11 @@
+.vscode
+
+*.pyc
+
+*.pkl
+
+*.pth
+
+wandb
+
+data

@@ -1,0 +1,49 @@
+{
+	"name": "fractional calculus",
+	"build": {
+		// Path is relative to the devcontainer.json file.
+		"dockerfile": "../docker/dev/Dockerfile"
+	},
+	"containerEnv": {
+		// "PYTHONPATH": "/workspaces/ ...",
+		"HYDRA_FULL_ERROR": "1",
+	},
+	// Use 'postCreateCommand' to run commands after the container is created.
+	"postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && ./.devcontainer/post_create_command.sh",
+	// "postCreateCommand": "pip3 install --no-cache-dir -r requirements.txt && pre-commit install",
+	// there is a bug that prevent some extensions from installing, following is a temporary hack
+	//https://github.com/microsoft/vscode-remote-release/issues/9616
+	"extensions.verifySignature": false,
+	// Configure tool-specific properties.
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-python.python",
+				"KevinRose.vsc-python-indent",
+				"streetsidesoftware.code-spell-checker",
+				"eamodio.gitlens",
+				"ms-toolsai.jupyter",
+				"ms-toolsai.jupyter-renderers",
+				"Gruntfuggly.todo-tree",
+				"matangover.mypy",
+				"ms-python.black-formatter",
+				"LittleFoxTeam.vscode-python-test-adapter",
+				"ms-python.isort",
+				"GeriYoco.vscode-image-gallery",
+				"streetsidesoftware.code-spell-checker-czech"
+			]
+		}
+	},
+	"runArgs": [
+		"--runtime=nvidia",
+		"--gpus=all",
+		"--shm-size=24G",
+	],
+	"mounts": [
+		"source=/mnt/raid/data/datasets/cifar/cifar10_torch,target=/workspaces/frac_calc_ann/data/cifar10_torch,type=bind,consistency=cached",
+		"source=/mnt/raid/data/imagenet/2012/images,target=/workspaces/frac_calc_ann/data/imagenet/2012/images,type=bind,consistency=cached",
+		"source=/mnt/raid/data/datasets/food101/torch,target=/workspaces/frac_calc_ann/data/food101/torch,type=bind,consistency=cached",
+		"source=/mnt/raid/data/datasets/caltech256/torch,target=/workspaces/frac_calc_ann/data/caltech256/torch,type=bind,consistency=cached",
+		"source=/mnt/raid/data/datasets/utkface/torch,target=/workspaces/frac_calc_ann/data/caltech256/torch,type=bind,consistency=cached",
+	]
+}
